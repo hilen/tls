@@ -1,0 +1,6 @@
+[package]
+name = "secure"
+
+[dependencies]
+tls = { path = "../../../tls" }
+web = { path = "../../../web" }
