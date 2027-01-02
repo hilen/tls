@@ -2,5 +2,5 @@
 name = "ios_trust"
 
 [dependencies]
-tls = { path = "../.." }
-web = { path = "../../../web" }
+tls = "1.2.6"
+web = "1.4.8"

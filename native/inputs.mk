@@ -25,7 +25,7 @@ $(TLS_INPUT)/library.c: $(LIBS)/tooling/portable.mk $(TLS_DIR)/tls.c $(CRYPTO_DI
 
 $(TLS_DIR)/engine.c: $(TLS_INPUT)/library.c $(TLS_DIR)/prefix.h $(CRYPTO_DIR)/prefix.h
 	cat $(CRYPTO_DIR)/prefix.h $(TLS_DIR)/prefix.h > $(TLS_INPUT)/engine.c
-	sed -E 's/union rep /union tls_rep /g; s/struct tm([^a-zA-Z0-9_])/TlsCalendar\1/g; s/(^|[^a-zA-Z0-9_])(mbedtls_|MBEDTLS_|psa_|PSA_|secp256r1_|ecp_|ecdsa_|eckey_|eckeydh_|exp_mod_|asn1_|oid_|mpi_|pk_|md_name|hl_sha[25]|add_sub_mpi|derive_mpi|extract_carry|supported_digests)/\1hl_tls_\2/g' $< >> $(TLS_INPUT)/engine.c
+	sed -E 's/union rep /union tls_rep /g; s/struct tm([^a-zA-Z0-9_])/TlsCalendar\1/g; s/(^|[^a-zA-Z0-9_])(mbedtls_|MBEDTLS_|psa_|PSA_|secp256r1_|ecp_|ecdsa_|eckey_|eckeydh_|exp_mod_|asn1_|oid_|mpi_|pk_|md_name|aes_|gcm_|get_no_padding|last4|hl_sha[25]|add_sub_mpi|derive_mpi|extract_carry|supported_digests)/\1hl_tls_\2/g' $< >> $(TLS_INPUT)/engine.c
 	echo '#pragma clang diagnostic pop' >> $(TLS_INPUT)/engine.c
 	mv $(TLS_INPUT)/engine.c $@
 

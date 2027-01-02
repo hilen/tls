@@ -2,4 +2,4 @@
 name = "tls_integration"
 
 [dependencies]
-testkit = { path = "../../../tooling/testkit" }
+testkit = "0.1.0"
